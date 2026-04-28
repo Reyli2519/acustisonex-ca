@@ -1,0 +1,178 @@
+:root {
+    --primary: #0f172a;    /* Azul medianoche profundo */
+    --accent: #3b82f6;     /* Azul eléctrico moderno */
+    --text-main: #1e293b;
+    --text-light: #64748b;
+    --bg-light: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    min-height: 100vh; /* Permite que el cuerpo sea más alto que la pantalla */
+    overflow-y: auto;  /* Habilita el scroll vertical cuando sea necesario */
+    margin: 0;
+}
+
+.split-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Lado Izquierdo - El Impacto */
+.left-side {
+    flex: 1.2;
+    background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+}
+
+.left-side .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(59, 130, 246, 0.4) 100%);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+}
+
+.brand-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.brand-content h1 span {
+    display: block;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.brand-content p {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Lado Derecho - El Formulario */
+.right-side {
+    flex: 0.8;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-header h2 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: var(--text-light);
+    margin-bottom: 40px;
+}
+
+.input-wrapper {
+    margin-bottom: 24px;
+}
+
+.input-wrapper label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.btn-premium {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-premium:hover {
+    background: #000;
+    transform: translateY(-2px);
+}
+
+.form-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* Responsivo para móviles */
+@media (max-width: 900px) {
+    .left-side { display: none; }
+    .right-side { flex: 1; }
+}
+/* --- ESTADOS DE PEDIDO (ACUSTISONEXS PREMIUM) --- */
+.status-badge-text {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Colores dinámicos */
+.status-pendiente { background: #eff6ff; color: #3b82f6; border: 1px solid #dbeafe; }
+.status-pagado { background: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; }
+.status-entregado { background: #f0f9ff; color: #0369a1; border: 1px solid #e0f2fe; }
+.status-cancelado { background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; }
+
+/* Ajuste para el contenedor de la tabla si es necesario */
+.table-card td { vertical-align: middle; }
+

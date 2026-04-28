@@ -1,0 +1,41 @@
+:root {
+    --bg-main: #f4f7f9; /* Gris claro profesional, no blanco */
+    --primary: #0f172a;
+    --accent: #3b82f6;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    display: flex;
+    background-color: var(--bg-main);
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+.main-content {
+    margin-left: 260px;
+    padding: 40px;
+    width: calc(100% - 260px);
+}
+
+/* Tarjetas Profesionales */
+.metric-card, .admin-section, .table-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Sidebar sólida para contraste */
+.sidebar {
+    width: 260px;
+    background: #0f172a;
+    height: 100vh;
+    position: fixed;
+    color: white;
+}
