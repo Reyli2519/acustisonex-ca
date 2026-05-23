@@ -51,16 +51,21 @@ if (isset($_POST['action']) && $_POST['action'] == 'login') {
 
     $auth = $usuarioModel->login($user, $pass);
 
-    if ($auth) {
+    if ($auth === 'suspendido') {
+        redireccionarConError("❌ Tu cuenta se encuentra suspendida. ");
+    } elseif ($auth) {
         $_SESSION['user_id'] = $auth['id'];
         $_SESSION['user_nombre'] = $auth['nombre'];
         $_SESSION['user_rol'] = $auth['rol'];
 
-        // Redirección según rol
-        $redirect = ($auth['rol'] == 'admin') ? 'admin_dashboard.php' : 'cliente_dashboard.php';
-        header("Location: ../views/" . $redirect);
-        exit;
+        // Redirección según rol corporativo
+        if ($auth['rol'] === 'admin') {
+            header("Location: ../views/admin_dashboard.php");
+        } else {
+            header("Location: ../views/cliente_dashboard.php");
+        }
     } else {
         redireccionarConError("Usuario o contraseña incorrectos.");
     }
+    exit;
 }

@@ -96,6 +96,30 @@
 </head>
 <body>
     
+    <?php
+    // para reparar un error que no me habia dado cuenta disculpe profesora jajja 
+$current_page = basename($_SERVER['SCRIPT_NAME']); 
+?>
+<aside class="sidebar">
+    <div class="brand">
+        <h2>Acustisonexs<span>Admin</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="admin_dashboard.php" class="menu-item <?php echo ($current_page == 'admin_dashboard.php') ? 'active' : ''; ?>">📊 Inicio</a>
+        <a href="inventario.php" class="menu-item <?php echo ($current_page == 'inventario.php') ? 'active' : ''; ?>">📦 Inventario Goma</a>
+        <a href="pedidos.php" class="menu-item <?php echo ($current_page == 'pedidos.php') ? 'active' : ''; ?>">🛒 Pedidos Recibidos</a>
+        <a href="usuarios.php" class="menu-item <?php echo ($current_page == 'usuarios.php') ? 'active' : ''; ?>">👥 Gestión Clientes</a>
+        <a href="reportes.php" class="menu-item <?php echo ($current_page == 'reportes.php') ? 'active' : ''; ?>">📈 Reportes Venta</a>
+        
+        <div style="margin-top: auto; padding-top: 20px;">
+            <p style="color: #64748b; font-size: 0.8rem; margin-bottom: 10px; padding-left: 15px;">
+                Sesión: <?php echo htmlspecialchars($_SESSION['user_nombre'] ?? 'Admin'); ?>
+            </p>
+            <a href="../controllers/logout.php" class="menu-item logout" style="color: #ef4444;">🚪 Cerrar Sesión</a>
+        </div>
+    </nav>
+</aside>
+
 
 <aside class="sidebar">
     <h2>Acustisonexs</h2>
@@ -121,6 +145,12 @@
             </a>
         </li>
     </ul>
+     <a href="https://wa.me/584244969231?text=Hola%20Reyli..." 
+       target="_blank" 
+       class="btn-logout" 
+       style="color: #60a5fa; margin-bottom: 5px; display: flex; align-items: center; gap: 8px;">
+       <span>💬</span> Soporte Técnico
+    </a>
     <a href="../controllers/logout.php" class="btn-logout"> 🚪 Cerrar Sesión</a>
 </aside>
 
